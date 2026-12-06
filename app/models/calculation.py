@@ -146,7 +146,7 @@ class AbstractCalculation:
 
     @classmethod
     def create(cls, calculation_type: str, user_id: uuid.UUID,
-               inputs: List[float]) -> "Calculation":
+            inputs: List[float]) -> "Calculation":
         """
         Factory method to create the appropriate calculation subclass.
         
