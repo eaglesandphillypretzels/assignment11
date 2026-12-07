@@ -186,7 +186,9 @@ class AbstractCalculation:
             raise ValueError(
                 f"Unsupported calculation type: {calculation_type}"
             )
-        return calculation_class(user_id=user_id, inputs=inputs)
+        calc = calculation_class(user_id=user_id, inputs=inputs)
+        calc.result = calc.get_result()
+        return calc
 
     def get_result(self) -> float:
         """

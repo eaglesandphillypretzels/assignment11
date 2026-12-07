@@ -279,3 +279,5 @@ class CalculationResponse(CalculationBase):
             }
         }
     )
+
+CalculationRead = CalculationResponse
