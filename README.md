@@ -158,7 +158,7 @@ cd <repository-directory>
 
 ---
 
-# 🛠️ 4. Install Python 3.10+
+# 🛠️ 4. Install Python 3.12+
 
 ## Install Python
 
@@ -215,13 +215,13 @@ pip install -r requirements.txt
 ## Build Docker Image
 
 ```bash
-docker build -t <image-name> .
+docker build -t 601_module11 .
 ```
 
 ## Run Docker Container
 
 ```bash
-docker run -it --rm <image-name>
+docker run -it --rm -p 8000:8000 601_module11
 ```
 
 ---
@@ -234,7 +234,6 @@ docker run -it --rm <image-name>
 python main.py
 ```
 
-(or update this if the main script is different.)
 
 - **With Docker**:
 
