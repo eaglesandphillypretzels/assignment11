@@ -1,3 +1,33 @@
+# 🧮 Module 11: Calculation Model & Validation
+
+**Docker Hub:** [badgirljoyjoy/601_module11](https://hub.docker.com/r/badgirljoyjoy/601_module11)
+
+This module adds a SQLAlchemy `Calculation` model (with a `user_id` foreign key to `users`),
+Pydantic schemas (`CalculationCreate`, `CalculationRead`), a factory (`Calculation.create()`),
+and integration tests that run against PostgreSQL.
+
+## 🧪 Running the Tests Locally
+
+1. Install dependencies (see Section 4 below), then `playwright install` for the browser tests.
+2. Start the PostgreSQL container:
+
+   ```bash
+   docker compose up -d db
+   ```
+
+3. Run the tests:
+
+   ```bash
+   pytest                      # all tests
+   pytest tests/unit/          # unit tests
+   pytest tests/integration/   # integration tests, including the new database tests
+   pytest tests/e2e/           # browser (end-to-end) tests
+   ```
+
+The new database tests are `tests/integration/test_calculation_db.py` and `tests/integration/test_user_db.py`.
+Each test runs in a transaction that is rolled back afterwards, so tests don't affect each other.
+In GitHub Actions, `DATABASE_URL` points the tests at the workflow's PostgreSQL service instead.
+
 # 📦 Project Setup
 
 ---
@@ -209,22 +239,11 @@ python main.py
 - **With Docker**:
 
 ```bash
-docker run -it --rm <image-name>
+docker pull badgirljoyjoy/601_module11:latest
+
+docker run -it --rm -p 8000:8000 badgirljoyjoy/601_module11:latest
+
 ```
-
----
-
-# 📝 7. Submission Instructions
-
-After finishing your work:
-
-```bash
-git add .
-git commit -m "Complete Module X"
-git push origin main
-```
-
-Then submit the GitHub repository link as instructed.
 
 ---
 
@@ -241,7 +260,7 @@ Then submit the GitHub repository link as instructed.
 | Activate Virtual Environment   | `source venv/bin/activate` / `venv\Scripts\activate.bat` |
 | Install Python Packages        | `pip install -r requirements.txt`               |
 | Build Docker Image              | `docker build -t <image-name> .`                |
-| Run Docker Container            | `docker run -it --rm <image-name>`               |
+| Run Docker Container            | `docker run -it --rm -p 8000:8000 <image-name>`               |
 | Push Code to GitHub             | `git add . && git commit -m "message" && git push` |
 
 ---
